@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Đằng Ấy ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: containerPop 1s ease-out;
+        }
+        
+        h1 {
+            color: #e84393;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: colorChange 5s infinite alternate, bounce 2s infinite;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #e84393, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 500;
+            animation: textShake 10s infinite;
+        }
+        
+        .heart-btn {
+            background: linear-gradient(45deg, #e84393, #6c5ce7);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(232, 67, 147, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        .heart-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(232, 67, 147, 0.6);
+        }
+        
+        #no-btn {
+            background: linear-gradient(45deg, #636e72, #b2bec3);
+        }
+        
+        .animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #e84393;
+            animation: float 6s ease-in infinite;
+            opacity: 0.7;
+        }
+        
+        .flowers {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ff7675;
+            animation: float 8s ease-in infinite;
+            opacity: 0.7;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 7s ease-in infinite;
+            opacity: 0.7;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            animation: fadeIn 2s, celebrate 1s infinite;
+            border: 3px dashed #e84393;
+        }
+        
+        .result h2 {
+            color: #e84393;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .result p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #6c5ce7;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) translateX(calc(-100vw + 100px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #e84393; }
+            50% { color: #6c5ce7; }
+            100% { color: #fd79a8; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+           100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes containerPop {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes textShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .hearts span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: #ff4757;
+            pointer-events: none;
+            border-radius: 0 0 5px 0;
+            animation: animate 15s linear infinite;
+            opacity: 0.8;
+        }
+        
+        .hearts span:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4757;
+            top: -50%;
+            left: 0;
+            border-radius: 50%;
+        }
+        
+        .hearts span:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4757;
+            top: 0;
+            right: -50%;
+            border-radius: 50%;
+        }
+        
+        @keyframes animate {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(300px, 100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .cute-element {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 10s ease-in-out infinite;
+            z-index: 2;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .heart-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts">
+        <span style="--i:11; left: 10%; animation-delay: 0s;"></span>
+        <span style="--i:12; left: 20%; animation-delay: 1s;"></span>
+        <span style="--i:24; left: 30%; animation-delay: 2s;"></span>
+        <span style="--i:10; left: 40%; animation-delay: 3s;"></span>
+        <span style="--i:14; left: 50%; animation-delay: 4s;"></span>
+        <span style="--i:23; left: 60%; animation-delay: 5s;"></span>
+        <span style="--i:18; left: 70%; animation-delay: 6s;"></span>
+        <span style="--i:16; left: 80%; animation-delay: 7s;"></span>
+        <span style="--i:19; left: 90%; animation-delay: 8s;"></span>
+    </div>
+
+    <div class="cute-element" style="top: 10%; left: 5%;">😊</div>
+    <div class="cute-element" style="top: 20%; right: 10%;">💕</div>
+    <div class="cute-element" style="bottom: 30%; left: 15%;">😍</div>
+    <div class="cute-element" style="bottom: 20%; right: 5%;">🥰</div>
+
+    <div class="container">
+        <h1>❤️ Gửi đằng ấy ❤️</h1>
+        
+        <div class="message">
+            <p>Đằng ấy cute lắm ấy 😊</p>
+            <p>Nhắn tin với đằng ấy chả hiểu sao tôi lại thấy vui vui ấy nhể 💌</p>
+            <p>Ẻm có bỏ bùa tôi không sao tôi cứ thấy kì kì khi gặp đằng ấy ớ ❤️</p>
+            <p>Đồng ý đi chứ, tôi đợi hoài nè, mệt lém á 😅</p>
+        </div>
+        
+        <div>
+            <button class="heart-btn" id="yes-btn">Yes sir! 💖</button>
+            <button class="heart-btn" id="no-btn">No No No hog bé ưi 🙈</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h2>Ấy chà chà, cảm ơn nhó! 💞</h2>
+            <p>Thế là mùa đông này mình hết lạnh ròi! 🧣</p>
+            <p>Chúng ta cùng bón cơm chóa cho bọn fa nhá! 🍚</p>
+            <p>Nhớ ib tui liền nha! 💬</p>
+        </div>
+    </div>
+
+    <div class="animation-container" id="animation-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const resultDiv = document.getElementById('result');
+            const animationContainer = document.getElementById('animation-container');
+            
+            // Tạo trái tim bay
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                animationContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }
+            
+            // Tạo hoa bay
+            function createFlower() {
+                const flower = document.createElement('div');
+                flower.classList.add('flowers');
+                flower.innerHTML = '🌸';
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                animationContainer.appendChild(flower);
+                
+                setTimeout(() => {
+                    flower.remove();
+                }, 9000);
+            }
+            
+            // Tạo emoji bay
+            function createEmoji() {
+                const emoji = document.createElement('div');
+                emoji.classList.add('emoji');
+                const emojis = ['😊', '💕', '😍', '🥰', '😘', '💖', '💓', '💞'];
+                emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                animationContainer.appendChild(emoji);
+                
+                setTimeout(() => {
+                    emoji.remove();
+                }, 11000);
+            }
+            
+            // Tạo animation khi click nút CÓ
+            yesBtn.addEventListener('click', function() {
+                resultDiv.style.display = 'block';
+                
+                // Tạo nhiều trái tim, hoa và emoji
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        createHeart();
+                        createFlower();
+                        createEmoji();
+                    }, i * 100);
+                }
+                
+                // Đổi màu nền
+                document.body.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4, #a29bfe)';
+                
+                // Ẩn nút sau khi click
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Phát nhạc (tùy chọn)
+                playCelebrationSound();
+            });
+            
+            // Hiệu ứng cho nút KHÔNG
+            noBtn.addEventListener('mouseover', function() {
+                noBtn.style.transform = 'translate(' + 
+                    (Math.random() * 200 - 100) + 'px, ' + 
+                    (Math.random() * 200 - 100) + 'px)';
+                noBtn.style.transition = 'transform 0.5s ease';
+                
+                // Tạo thêm trái tim khi di chuột vào nút không
+                createHeart();
+            });
+            
+            noBtn.addEventListener('click', function() {
+                alert('Hãy suy nghĩ lại nhé! Tôi thực sự thích đằng ấy mà! 💔');
+                
+                // Vẫn tạo một ít trái tim
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createHeart();
+                    }, i * 300);
+                }
+            });
+            
+            // Tạo một vài trái tim, hoa và emoji ngẫu nhiên
+            setInterval(() => {
+                if (Math.random() > 0.5) createHeart();
+                if (Math.random() > 0.7) createFlower();
+                if (Math.random() > 0.8) createEmoji();
+            }, 500);
+            
+            // Tạo một vài trái tim, hoa và emoji ban đầu
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createHeart();
+                    createFlower();
+                    createEmoji();
+                }, i * 300);
+            }
+            
+            // Hàm phát nhạc (có thể thêm âm thanh thực tế)
+            function playCelebrationSound() {
+                // Có thể thêm âm thanh tại đây
+                console.log('🎵 Nhạc celebration phát lên!');
+            }
+        });
+    </script>
+</body>
+</html>
